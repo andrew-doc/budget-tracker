@@ -2,14 +2,19 @@ class AccountsController < ApplicationController
   before_action :set_account, only: %i[ show update destroy ]
 
   # GET /accounts
-  # GET /accounts.json
   def index
     @accounts = Account.all
+    render json: @accounts, include: :transactions
   end
 
-  # GET /accounts/1
-  # GET /accounts/1.json
-  def show
+  def search
+    if params[:name].blank?
+      render json: { error: 'Name parameter is required' }, status: :bad_request
+      return
+    end
+
+    accounts = Account.search_by_name(params[:name])
+    render json: accounts, include: :transactions
   end
 
   # POST /accounts

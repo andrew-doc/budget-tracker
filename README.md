@@ -1,24 +1,33 @@
-# README
+# Budget Tracker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A private web application for managing accounts, tracking transactions, and visualizing financial data using interactive charts.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- View and manage accounts.
+- Collate and sum transactions by category or account.
+- Visualize data with Pie, Bar, and Tree Map charts.
 
-* System dependencies
+## Tech Stack
 
-* Configuration
+- **Frontend**: React, TypeScript, Recharts
+- **Backend**: Ruby on Rails
+- **Styling**: Tailwind CSS
 
-* Database creation
+## Setup
 
-* Database initialization
+1. **Install Dependencies**:
+   - Backend: `bundle install`
+   - Frontend: `cd app/frontend && npm install`
 
-* How to run the test suite
+2. **Setup Database**:
+   ```bash
+   rails db:create db:migrate db:seed
+   ```
 
-* Services (job queues, cache servers, search engines, etc.)
+3. **Run Servers**:
+   - Backend: `rails server`
+   - Frontend: `cd app/frontend && npm run dev`
 
-* Deployment instructions
-
-* ...
+4. **Access the App**:
+   Open your browser and navigate to `http://localhost:3000`.

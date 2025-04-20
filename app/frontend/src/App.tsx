@@ -1,11 +1,13 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+/* import reactLogo from './assets/react.svg' */
+/* import viteLogo from '/vite.svg' */
+import ReportsPage from './components/ReportsPage'
 
-function App() {
+export default function App() {
   const [count, setCount] = useState(0)
 
-  return (
+  /* return (
     <>
       <div className="flex justify-evenly">
         <a href="https://vite.dev" target="_blank">
@@ -28,7 +30,13 @@ function App() {
         Click on the Vite and React logos to learn more
       </p>
     </>
-  )
-}
+  ) */
 
-export default App
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<ReportsPage />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

@@ -5,6 +5,8 @@ class TransactionsController < ApplicationController
   # GET /transactions.json
   def index
     @transactions = Transaction.all
+
+    render json: @transactions
   end
 
   # GET /transactions/1
@@ -48,6 +50,6 @@ class TransactionsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def transaction_params
-      params.expect(transaction: [ :account_id, :amount, :description, :transaction_type, :date ])
+      params.expect(transaction: [ :account_id, :amount, :name, :transaction_type, :date ])
     end
 end

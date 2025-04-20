@@ -3,13 +3,13 @@
 one:
   account: one
   amount: 9.99
-  description: MyText
+  name: MyText
   transaction_type: MyString
   date: 2025-04-19
 
 two:
   account: two
   amount: 9.99
-  description: MyText
+  name: MyText
   transaction_type: MyString
   date: 2025-04-19

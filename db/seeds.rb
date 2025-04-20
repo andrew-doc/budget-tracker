@@ -8,9 +8,12 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Account.destroy_all
-Transaction.destroy_all
 
+# Clear out tables
+Transaction.destroy_all
+Account.destroy_all
+
+# Genereate 3 accounts
 ["Debit", "Savings", "Current"].each do |acc_name|
 
   Account.create(
@@ -20,16 +23,20 @@ Transaction.destroy_all
 
 end
 
+
+# Make 5 transactions per account
 15.times do |i|
 
-  account = Account.left_outer_joins(:transactions).group("account_id").group("id").having('COUNT(transactions.id) < 5').first
+  names = ["Groceries", "Rent", "Utilities", "Entertainment", "Dining Out"]
+
+  account = Account.left_outer_joins(:transactions).group(:account_id).group(:id).having('COUNT(transactions.id) < 5').first
   amount = rand(10.0..1000.0).round(2)
   type = [true, false].sample ? "income" : "expense"
 
   Transaction.create(
     account_id: account.id,
     amount: amount,
-    description: "A transaction with the amount of #{amount}",
+    name: names.sample,
     transaction_type: type,
     date: Faker::Date.between(from: "2023-01-01", to: "2024-12-31")
   )
