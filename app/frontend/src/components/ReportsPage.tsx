@@ -4,6 +4,9 @@ import { Bar, BarChart, Label, Pie, PieChart, Tooltip, XAxis, YAxis } from "rech
 import { Account, DonutData } from "../types";
 import LabelContentForDonutChart from "./LabelContentForDonutChart";
 import TransactionTypeToggle from "./TransactionTypeToggle";
+import SideBar from "./SideBar";
+import SVG from "react-inlinesvg";
+import feather from "feather-icons";
 
 export default function ReportsPage() {
   const effectRan = useRef(false);
@@ -12,6 +15,7 @@ export default function ReportsPage() {
   const [view, setView] = useState<"pie" | "bar" | "tree">("bar");
   const [selectedAccount, setSelectedAccount] = useState<string>("All Accounts");
   const [inOrOut, setInOrOut] = useState<"income" | "expense">("income");
+  const [sideBarVisible, setSideBarVisible] = useState(false);
 
   // Fetch accounts from API
   useEffect(() => {
@@ -65,25 +69,18 @@ export default function ReportsPage() {
     return collatedTransactions;
   }
 
-  // Update the chart when the user selects an account
-  function updateAccountUsed(account: string) {
-    setSelectedAccount(account);
-  }
-
   return (
     <div className="flex flex-col h-screen overflow-auto">
       <div className="flex relative items-center justify-between h-20 w-full">
-        <div>
-          <select onChange={(e) => updateAccountUsed(e.target.value)} className="bg-[#1a1a1a] flex border border-gray-300 rounded-md p-2 m-4">
-            <option value="All Accounts">All Accounts</option>
-            {accounts.map((account, i) => (
-              <option key={i} value={account.name}>
-                {account.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex items-center justify-evenly w-full">
+        <SideBar setSelectedAccount={setSelectedAccount} accounts={accounts} sideBarState={[sideBarVisible, setSideBarVisible]} />
+        <div className="flex items-center relative justify-evenly w-full">
+
+          {!sideBarVisible && (
+            <div onClick={() => setSideBarVisible(s => !s)} className="absolute left-4 top-0  cursor-pointer">
+              <SVG className={`w-10 h-10 transition-rotate duration-300 ease-in-out text-gray-500 pointer-events-none`} src={feather.icons["menu"].toSvg()} />
+            </div>
+          )}
+
           <button onClick={() => setView("pie")} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded">Pie Chart</button>
           <button onClick={() => setView("bar")} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded">Bar Chart</button>
           <button onClick={() => setView("tree")} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded">Tree Map</button>
@@ -99,7 +96,7 @@ export default function ReportsPage() {
           </PieChart>
         )}
         {view == "bar" && (
-          <BarChart width={600} height={400} data={transactionData}>
+          <BarChart width={600} height={400} data={transactionData}>d
             <Bar dataKey="value" fill="#2b95ff" />
             <XAxis dataKey="name" allowDuplicatedCategory />
             <YAxis allowDecimals />

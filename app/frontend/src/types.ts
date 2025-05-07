@@ -22,3 +22,7 @@ export interface DonutData {
   name: string;
   value: number;
 }
+
+export interface BarData {
+  name: string;
+}
